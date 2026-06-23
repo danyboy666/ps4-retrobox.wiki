@@ -77,12 +77,6 @@ nano ~/.emulationstation/ds4_led.cfg
 
 Script: `/usr/local/bin/ds4-led.sh` — reads config on ES startup.
 
-## ROM Directories
-
-```
-```
-
-
 ---
 
 **PS4 RetroBox** | [Installation](Installation-Guide) | [Controller](Controller-Setup) | [Troubleshooting](Troubleshooting) | [Network](Network-File-Transfer) | [GitHub](https://github.com/danyboy666/ps4-retrobox)
