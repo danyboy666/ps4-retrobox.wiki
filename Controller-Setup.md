@@ -77,34 +77,6 @@ nano ~/.emulationstation/ds4_led.cfg
 
 Script: `/usr/local/bin/ds4-led.sh` — reads config on ES startup.
 
-## CLI Access
-
-### SSH (recommended)
-```bash
-ssh PS4@<PS4-IP>  # Password: PS4
-```
-
-### Virtual Terminal (USB keyboard)
-1. **Ctrl+Alt+F2** → tty2 login
-2. Type `exit`, then **Ctrl+Alt+F1** → back to ES
-
-### Kill ES (returns to shell)
-```bash
-killall emulationstation
-```
-Restart: `emulationstation &`
-
-### Useful Commands
-```bash
-uname -a                    # Kernel version
-free -h                     # RAM usage
-df -h /                     # Disk usage
-ip a                        # IP addresses
-sudo shutdown -h now        # Shutdown
-sudo reboot                 # Restart
-dmesg | tail                # Kernel messages
-```
-
 ## Supported Systems
 
 | System | Core | BIOS Required |
