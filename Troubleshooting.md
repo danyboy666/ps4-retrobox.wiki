@@ -62,6 +62,8 @@
 | `payload-960-3gb.elf` | More GPU RAM | 3GB |
 | `payload-960-4gb.elf` | Maximum GPU RAM | 4GB |
 
+- [ ] **Only tested on firmware 9.60** — other FW versions may work but are unverified
+
 ## Supported PS4 Models
 
 | Model | Southbridge | Kernel | Status |
