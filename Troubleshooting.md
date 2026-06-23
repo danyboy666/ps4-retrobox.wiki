@@ -67,6 +67,7 @@
 ## Supported PS4 Models
 
 | Model | Southbridge | Kernel | Status |
+|> **⚠ Only tested on firmware 9.60.** Other FW versions may work but are unverified.
 |-------|-------------|--------|--------|
 | Fat CUH-1000/1100 | Aeolia | bzImage_no-built-in-fw_Clang_fullLTO | Tested |
 | Fat CUH-1200 / Slim CUH-2000 | Belize | bzImage_no-built-in-fw_Clang_fullLTO | Not tested |

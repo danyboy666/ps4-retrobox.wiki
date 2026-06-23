@@ -90,4 +90,4 @@ If Linux won't boot, PS4 simply boots OrbisOS normally. No risk of bricking.
 
 **PS4 RetroBox** | [Installation](Installation-Guide) | [Controller](Controller-Setup) | [Troubleshooting](Troubleshooting) | [Network](Network-File-Transfer) | [GitHub](https://github.com/danyboy666/ps4-retrobox)
 
-*Tested on CUH-1000/1100 Aeolia — v1.3 WIP — Not a stable release*
+*Tested on CUH-1000/1100 Aeolia — Firmware 9.60 — v1.3 WIP — Not a stable release*
