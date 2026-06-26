@@ -7,6 +7,8 @@
 | Black screen on boot | Check `bootargs.txt` has `video=HDMI-A-0:1920x1080@60`. Try different TV/monitor. Ensure PS4 video settings: 1080p, HDR OFF, Deep Color OFF, HDCP OFF |
 | Garbled GUI / white screen | Remove `drm.edid_firmware=edid/1920x1080.bin` from bootargs.txt (causes garbled display). Check PS4 video settings. |
 | No signal after SSH changes | Restart ES: `sudo systemctl restart es-session.service` |
+| No signal after TV close/reopen | The hdmi-watcher periodically forces a modeset. If display doesn't recover, restart ES: `sudo systemctl restart es-session.service` |
+| Display stuck after boot | ES ExecStartPost runs modetest on boot. If still stuck, manually: `sudo modetest -s HDMI-A-1:1920x1080` |
 | ES sluggish | Software GL rendering at 1080p. PS4 kernel lacks amdgpu firmware for hardware GL. |
 
 ## Input Issues
