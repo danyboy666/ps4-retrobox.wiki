@@ -11,7 +11,7 @@
 | NES | `nes` | nestopia | No | ✓ Working |
 | Famicom | `famicom` | nestopia | No | Untested |
 | Famicom Disk System | `fds` | mesen | No | Untested |
-| Nintendo 64 | `n64` | mupen64plus | No | ✗ Not working |
+| Nintendo 64 | `n64` | mupen64plus_next | No | Untested |
 | Game Boy | `gb` | gambatte | No | ✓ Working |
 | Game Boy Color | `gbc` | gambatte | No | ✓ Working |
 | Game Boy Advance | `gba` | mgba | No | ✓ Working |
