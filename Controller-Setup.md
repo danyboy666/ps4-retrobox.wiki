@@ -1,84 +1,77 @@
 # Controller Setup
 
-## DualShock 4 (DS4)
+## DualShock 4 (Wired USB)
 
-The DS4 uses the **hid-generic** driver via `usbhid.quirks` in bootargs.txt. This prevents `hid_playstation` from crashing the xhci_aeolia USB controller.
+DS4 connected via USB is the primary controller.
 
-**Connection:** USB wired only (Bluetooth not supported on CUH-1000/1100). Use a good cable — bad cables cause disconnects.
+### Button Mapping
 
-### DS4 Button Mapping (verified on PS4 hardware)
+| DS4 Button | Button ID | ES Action | RetroArch |
+|-----------|-----------|-----------|-----------|
+| Cross (X) | 1 | Confirm | A |
+| Circle | 0 | Back | B |
+| Square | 3 | | X |
+| Triangle | 2 | | Y |
+| L1 | 4 | Page Up | L |
+| R1 | 5 | Page Down | R |
+| L2 (axis) | 4 | | L2 (analog) |
+| R2 (axis) | 4 | | R2 (analog) |
+| Select | 4 | Select | Select |
+| Start | 6 | Start | Start |
+| L3 (axis) | 5 | | L3 |
+| R3 (axis) | 5 | | R3 |
+| **PS (Guide)** | **5** | | **Hotkey Enable** |
+| D-Pad | h0up/down/left/right | Navigation | D-Pad |
+| Left Stick | +0/-0/+1/-1 | Navigation | Left Stick |
+| Right Stick | +3/-3/+4/-4 | | Right Stick |
 
-| DS4 Button | js0 Button | ES | RetroArch |
-|------------|-----------|-----|-----------|
-| D-Pad | Hat switch | Navigate | D-Pad |
-| Left Stick | Axes 0,1 | Navigate | Left Analog |
-| Cross | btn 1 | Confirm | A |
-| Circle | btn 0 | Back | B |
-| Triangle | btn 2 | Info | X |
-| Square | btn 3 | Details | Y |
-| L1 | btn 4 | Page Up | L1 |
-| R1 | btn 5 | Page Down | R1 |
-| L2 | axis 2 | — | L2 |
-| R2 | axis 5 | — | R2 |
-| Start | btn 9 | — | Start |
-| Select | btn 8 | — | Select |
-| L3 Click | btn 10 | — | L3 |
-| R3 Click | btn 11 | — | R3 |
-| PS Button | btn 12 | — | Guide/Hotkey |
+## Hotkey System
 
-### RetroArch Hotkey Combo
+The **PS button (Guide)** is the hotkey modifier. Hold it + press a button for combos:
 
 | Combo | Action |
 |-------|--------|
-| **Hold Select + Cross** | Open RetroArch Menu |
-| **Hold Select + Start** | Exit Game |
-| **Hold Select + L1** | Load State |
-| **Hold Select + R1** | Save State |
-| **Hold Select + Left** | Decrease State Slot |
-| **Hold Select + Right** | Increase State Slot |
-| **Hold Select + Triangle** | Screenshot |
-| **Hold Select + Square** | Fast Forward |
+| PS + X | Open RetroArch menu |
+| PS + Start | Exit emulator |
+| PS + R1 | Save state |
+| PS + L1 | Load state |
+| PS + Y | Screenshot |
+| PS + R2 | Fast forward |
+| PS + L2 | Rewind |
+| PS + A | Reset |
+| PS + D-Pad Left | State slot - |
+| PS + D-Pad Right | State slot + |
 
-Hold **Select**, then press the second button. Select must be held the entire time.
+**No hotkey = direct button press** (Start = Start, X = X, etc.)
 
-### RetroArch Configuration
+## Reconfiguring Controller Mapping
 
-RetroArch uses a configscript that reads ES input and generates RetroArch config:
+Users can reconfigure at any time:
 
+### From EmulationStation
+1. Press **Start** → Controller Settings → Configure Input
+2. Map each button when prompted
+3. Press **A** to save — ES will auto-generate RetroArch config
+
+### From command line
 ```bash
-ssh PS4@<PS4-IP>   # Password: PS4
-/usr/local/bin/retroarch-configscript.sh
+# Edit ES button mapping
+nano /home/PS4/.emulationstation/es_input.cfg
+
+# Edit RetroArch hotkey/button config
+nano /home/PS4/.config/retroarch/retroarch.cfg
+
+# Edit RetroArch appendconfig (overrides retroarch.cfg for RetroArch)
+nano /home/PS4/.config/retroarch/retroarch-ps4.cfg
 ```
 
-### Multi-Controller Support
+### Config file hierarchy
+1. **es_input.cfg** — ES button mapping (input configuration menu saves here)
+2. **retroarch.cfg** — Main RetroArch config (base button mapping + hotkey settings)
+3. **retroarch-ps4.cfg** — Appendconfig loaded on top of retroarch.cfg (for RetroArch-specific overrides)
 
-437 official RetroArch autoconfig profiles at `/usr/share/retroarch/assets/autoconfig/udev/`. Any RetroArch-compatible controller auto-detects. For unmapped controllers, use ES → Configure Input → run configscript.
+## Other Controllers
 
-## DS4 Lightbar LED
+Other USB controllers may work but are untested. The DS4 wired USB is the only confirmed controller.
 
-Customize the DS4 lightbar color via SSH:
-
-```bash
-ssh PS4@<PS4-IP>
-nano ~/.emulationstation/ds4_led.cfg
-```
-
-```xml
-<?xml version="1.0"?>
-<config>
-  <string name="Color" value="purple" />
-  <string name="Pattern" value="solid" />
-</config>
-```
-
-**Colors:** `purple`, `red`, `green`, `blue`, `orange`, `cyan`, `magenta`, `yellow`, `white`, `off`
-
-**Patterns:** `solid`, `breathing`, `fast_breathing`, `pulse`, `off`
-
-Script: `/usr/local/bin/ds4-led.sh` — reads config on ES startup.
-
----
-
-**PS4 RetroBox** | [Installation](Installation-Guide) | [Controller](Controller-Setup) | [Troubleshooting](Troubleshooting) | [Network](Network-File-Transfer) | [GitHub](https://github.com/danyboy666/ps4-retrobox)
-
-*Tested on CUH-1000/1100 Aeolia — v1.3 WIP — Not a stable release*
+> **⚠ Do NOT load `hid-sony` kernel module** — it crashes the PS4's USB controller (xhci_aeolia).
