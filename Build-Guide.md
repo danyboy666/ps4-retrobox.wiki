@@ -2,7 +2,7 @@
 
 ## Pre-built (Recommended)
 
-Download the [latest release](https://github.com/danyboy666/ps4-retrobox/releases) — no build needed. FTP the 4 files to your PS4 and boot.
+Download the [latest release](https://github.com/danyboy666/ps4-retrobox/releases/tag/v1.7-stable) — no build needed. FTP the 3 files to your PS4 and boot.
 
 ## Full Build (Linux PC Only)
 

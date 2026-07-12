@@ -1,6 +1,8 @@
 # Systems and ROMs
 
-## Supported Systems (39)
+## Supported Systems (44)
+
+66 homebrew ROMs included out of the box.
 
 ### Nintendo
 
